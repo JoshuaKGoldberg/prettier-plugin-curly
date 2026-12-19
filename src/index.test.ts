@@ -80,6 +80,32 @@ describe.each([
 	});
 });
 
+describe.each(["oxc", "oxc-ts"] as const)("%s lazy parsers", (parser) => {
+	test.each([
+		[
+			"preprocess",
+			{ preprocess: (text: string) => text.replace("ready", "isReady") },
+		],
+		[
+			"parse",
+			{
+				parse: (text: string, options: prettier.ParserOptions): unknown =>
+					oxc.parsers[parser].parse(text.replace("ready", "isReady"), options),
+			},
+		],
+	])("preserves an earlier lazy parser's %s", async (_, override) => {
+		const earlierPlugin = {
+			parsers: {
+				[parser]: () =>
+					Promise.resolve({ ...oxc.parsers[parser], ...override }),
+			},
+		} as unknown as prettier.Plugin;
+		expect(
+			await format("if (ready) run();", { parser, plugins: [earlierPlugin] }),
+		).toBe("if (isReady) {\n  run();\n}\n");
+	});
+});
+
 test("preserves package.json sorting", async () => {
 	expect(
 		await format('{"version":"1.0.0","name":"example"}', {
