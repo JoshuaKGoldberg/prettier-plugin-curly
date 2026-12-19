@@ -4,7 +4,7 @@ import * as babel from "prettier/plugins/babel";
 import * as typescript from "prettier/plugins/typescript";
 import { describe, expect, test, vi } from "vitest";
 
-import * as plugin from "./index.js";
+import * as plugin from "./index.ts";
 
 vi.mock("prettier", async (importOriginal) => ({
 	...(await importOriginal<typeof prettier>()),
