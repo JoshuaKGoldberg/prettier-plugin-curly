@@ -44,7 +44,6 @@ Their parsers and preprocessors run before curly brackets are added.
 
 ### Oxc
 
-The `oxc` and `oxc-ts` parsers require Prettier 3.7.0 or later.
 To use [Prettier's Oxc plugin](https://github.com/prettier/prettier/tree/main/packages/plugin-oxc), install `@prettier/plugin-oxc` alongside this plugin and list `prettier-plugin-curly` after it:
 
 ```json
