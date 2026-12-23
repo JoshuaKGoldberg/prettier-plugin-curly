@@ -216,8 +216,8 @@ importers:
         specifier: 0.10.0
         version: 0.10.0
       create-typescript-app:
-        specifier: 2.90.1
-        version: 2.90.1(bingo-systems@0.10.2)(typescript@6.0.2)
+        specifier: 2.91.0
+        version: 2.91.0(bingo-systems@0.10.2)(typescript@6.0.2)
       cspell:
         specifier: 10.7.0
         version: 10.7.0
@@ -2309,8 +2309,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  create-typescript-app@2.90.1:
-    resolution: {integrity: sha512-E8AM/S9GrHA9gm98ltevivle4Sf5UPZxjwPI63hUpGLGszNt+J8K/KIroBbQxWTbg7SHgyCqENjugk221nzfNA==}
+  create-typescript-app@2.91.0:
+    resolution: {integrity: sha512-+bGxEOYfaR4/nAgJRb8OIJI1ayXJOS8R6r7CoNOHORwYW/4Bw4WVT+haA5O0c0tYu4/BIeBkEYRQ+l98+qK8ZA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -6355,7 +6355,7 @@ snapshots:
       conventional-commits-filter: 6.0.1
       conventional-commits-parser: 7.1.5
 
-  create-typescript-app@2.90.1(bingo-systems@0.10.2)(typescript@6.0.2):
+  create-typescript-app@2.91.0(bingo-systems@0.10.2)(typescript@6.0.2):
     dependencies:
       '@prettier/sync': 0.6.1(prettier@3.10.1)
       '@typescript-eslint/typescript-estree': 8.76.0(typescript@6.0.2)
@@ -6366,7 +6366,7 @@ snapshots:
       cached-factory: 0.3.0
       cspell-populate-words: 0.3.1
       execa: 10.2.1
-      git-url-parse: 16.1.1
+      git-url-parse: 17.0.0
       github-default-labels: 0.1.2
       html-to-text: 10.0.1
       image-size: 2.3.0
