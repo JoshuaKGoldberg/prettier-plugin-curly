@@ -1,6 +1,9 @@
 import * as oxc from "@prettier/plugin-oxc";
 import * as prettier from "prettier";
-import { describe, expect, test } from "vitest";
+import * as packageJson from "prettier-plugin-packagejson";
+import * as babel from "prettier/plugins/babel";
+import * as typescript from "prettier/plugins/typescript";
+import { describe, expect, test, vi } from "vitest";
 
 import * as plugin from "./index.ts";
 
@@ -43,9 +46,77 @@ describe.each(["oxc", "oxc-ts"] as const)("%s", (parser) => {
 	])("%s", async (input, expected) => {
 		expect(await format(input, { parser, plugins: [oxc] })).toBe(expected);
 	});
+});
 
-	test("preserves an earlier parser's preprocessor", async () => {
-		const preprocessingPlugin: prettier.Plugin = {
+describe.each([
+	["babel", babel.parsers.babel],
+	["babel-ts", babel.parsers["babel-ts"]],
+	["typescript", typescript.parsers.typescript],
+	["oxc", oxc.parsers.oxc],
+	["oxc-ts", oxc.parsers["oxc-ts"]],
+] as const)("%s parser composition", (parser, originalParser) => {
+	test.each([
+		[
+			"preprocess",
+			{ preprocess: (text: string) => text.replace("ready", "isReady") },
+		],
+		[
+			"parse",
+			{
+				parse: (text: string, options: prettier.ParserOptions): unknown =>
+					originalParser.parse(text.replace("ready", "isReady"), options),
+			},
+		],
+	])("preserves an earlier parser's %s", async (_, override) => {
+		const earlierPlugin: prettier.Plugin = {
+			parsers: { [parser]: { ...originalParser, ...override } },
+		};
+		expect(
+			await format("if (ready) run();", {
+				parser,
+				plugins: [earlierPlugin],
+			}),
+		).toBe("if (isReady) {\n  run();\n}\n");
+	});
+});
+
+describe.each(["oxc", "oxc-ts"] as const)("%s lazy parsers", (parser) => {
+	test.each([
+		[
+			"preprocess",
+			{ preprocess: (text: string) => text.replace("ready", "isReady") },
+		],
+		[
+			"parse",
+			{
+				parse: (text: string, options: prettier.ParserOptions): unknown =>
+					oxc.parsers[parser].parse(text.replace("ready", "isReady"), options),
+			},
+		],
+	])("preserves an earlier lazy parser's %s", async (_, override) => {
+		const earlierPlugin = {
+			parsers: {
+				[parser]: () =>
+					Promise.resolve({ ...oxc.parsers[parser], ...override }),
+			},
+		} as unknown as prettier.Plugin;
+		expect(
+			await format("if (ready) run();", { parser, plugins: [earlierPlugin] }),
+		).toBe("if (isReady) {\n  run();\n}\n");
+	});
+
+	test("adds braces when curly's parsers are also in an earlier plugin", async () => {
+		const earlierPlugin = { ...plugin, parsers: { ...plugin.parsers } };
+		expect(
+			await format("if (ready) run();", {
+				parser,
+				plugins: [oxc, earlierPlugin],
+			}),
+		).toBe("if (ready) {\n  run();\n}\n");
+	});
+
+	test("preserves an earlier parser when curly is listed twice", async () => {
+		const earlierPlugin: prettier.Plugin = {
 			parsers: {
 				[parser]: {
 					...oxc.parsers[parser],
@@ -56,10 +127,30 @@ describe.each(["oxc", "oxc-ts"] as const)("%s", (parser) => {
 		expect(
 			await format("if (ready) run();", {
 				parser,
-				plugins: [oxc, preprocessingPlugin],
+				plugins: [plugin, earlierPlugin],
 			}),
 		).toBe("if (isReady) {\n  run();\n}\n");
 	});
+
+	test("passes an earlier parser Prettier 3's duplicated options argument", async () => {
+		const parse = vi.fn(oxc.parsers[parser].parse);
+		await format("if (ready) run();", {
+			parser,
+			plugins: [{ parsers: { [parser]: { ...oxc.parsers[parser], parse } } }],
+		});
+		const [, options, duplicatedOptions] = parse.mock.calls[0] as unknown[];
+		expect(duplicatedOptions).toBe(options);
+		expect(options).toBeDefined();
+	});
+});
+
+test("preserves package.json sorting", async () => {
+	expect(
+		await format('{"version":"1.0.0","name":"example"}', {
+			filepath: "package.json",
+			plugins: [packageJson],
+		}),
+	).toBe('{\n  "name": "example",\n  "version": "1.0.0"\n}\n');
 });
 
 describe("Tests", () => {
