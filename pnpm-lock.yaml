@@ -270,8 +270,8 @@ importers:
         specifier: 0.2.4
         version: 0.2.4(prettier@3.10.1)
       prettier-plugin-sh:
-        specifier: 0.20.0
-        version: 0.20.0(prettier@3.10.1)
+        specifier: 0.21.0
+        version: 0.21.0(prettier@3.10.1)
       pretty-quick:
         specifier: 4.2.2
         version: 4.2.2(prettier@3.10.1)
@@ -3693,9 +3693,9 @@ packages:
     peerDependencies:
       prettier: ^3
 
-  prettier-plugin-sh@0.20.0:
-    resolution: {integrity: sha512-z2LxwlQWP5qon1d16tAWjIKuMNeEiT6CjkG4lCBAxnRS0SmDkw2463wVxNGlbnpDfq0OTcB77T3bI91uTv9xmA==}
-    engines: {node: '>=16.0.0'}
+  prettier-plugin-sh@0.21.0:
+    resolution: {integrity: sha512-2z4SZ3Per2sxKs3sdK35GVodQbb/RGOQHm7HfBUWCFJbdTIBmm2+ViYJ/qkjGS2v8Zpk3G/ErlPUqYsDHdkquA==}
+    engines: {node: '>=18.0.0'}
     peerDependencies:
       prettier: ^3.6.0
 
@@ -3898,9 +3898,9 @@ packages:
     engines: {node: '>=20.0.0'}
     hasBin: true
 
-  sh-syntax@0.7.0:
-    resolution: {integrity: sha512-sgMyAxpHiGgAaNg+gD3ad41vha24CzIjjghD4mdiON1lUafZPLJNYknyjcXmU4geilPstd69zCKkpccY0YvajA==}
-    engines: {node: '>=16.0.0'}
+  sh-syntax@0.8.9:
+    resolution: {integrity: sha512-k1aYdWYwOpfCHY6j7DifAfe7X2k0jwHcm8Rp8oQVVdDoauctwmHzlNTDqkMhRex+Iuyg2F3A3smKI2khelIquw==}
+    engines: {node: '>=18.0.0'}
 
   shebang-command@2.0.0:
     resolution: {integrity: sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==}
@@ -7904,11 +7904,11 @@ snapshots:
       prettier: 3.10.1
       sentences-per-line: 0.5.6
 
-  prettier-plugin-sh@0.20.0(prettier@3.10.1):
+  prettier-plugin-sh@0.21.0(prettier@3.10.1):
     dependencies:
       '@reteps/dockerfmt': 0.5.4
       prettier: 3.10.1
-      sh-syntax: 0.7.0
+      sh-syntax: 0.8.9
 
   prettier@3.10.1: {}
 
@@ -8144,7 +8144,7 @@ snapshots:
       throttled-queue: 2.1.4
       zod: 4.6.7
 
-  sh-syntax@0.7.0: {}
+  sh-syntax@0.8.9: {}
 
   shebang-command@2.0.0:
     dependencies:
